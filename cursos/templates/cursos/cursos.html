@@ -1,0 +1,26 @@
+{% extends 'cursos/base.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% block main %}
+<ul>
+    {% for curso in cursos %}
+    <li>
+         {{curso}} : {{curso.professor}}.Alunos
+         {% for aluno in curso.alunos.all %}
+        <a href="{% url 'aluno' aluno.id %}"> <li>
+            {{aluno}}
+         </li></a>
+         {% endfor %}
+    </li>
+    {% endfor %}
+</ul>
+    {% endblock %}
+</body>
+</html>
